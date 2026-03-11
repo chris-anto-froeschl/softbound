@@ -1969,7 +1969,7 @@ Proof.
           assert (JJ := H8).
           apply H6 in H8. rewrite <- H8.
           remember (TI'' l)as EQ.
-          destruct (EQ); auto.
+          destruct (EQ); auto; clear EQ.
            (*EQ = p0* q0*)
            destruct q0; destruct p0; auto.
             (*EQ = a* safe*)
@@ -2805,7 +2805,7 @@ Proof.
           assert (JJ:=H8).
           apply H5 in H8. rewrite <- H8.
           remember (TI'' l)as EQ.
-          destruct (EQ); auto.
+          destruct (EQ); auto; clear EQ.
            (*EQ = p0* q*)
            destruct q; destruct p0; auto.
             (*EQ = a* safe*)

@@ -11,14 +11,21 @@
     pkgs = import nixpkgs { inherit system; };
 
     softbound-fun = pkgs.coqPackages_8_5.mkCoqDerivation {
-        pname = "softbound";
-        defaultVersion = "0.0.1";
-        src = ./.;
+      pname = "softbound";
+      defaultVersion = "0.0.1";
+      src = ./.;
 
-        meta = {
-            description = "Proof of spatial safety of SoftBound";
-        };
+      meta = {
+          description = "Proof of spatial safety of SoftBound";
+      };
+      installPhase = ''
+        runHook preInstall
 
+        mkdir -p $out/_build
+        cp -v *.vo *.glob $out/_build/
+
+        runHook postInstall
+      '';
     };
 
 
